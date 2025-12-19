@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SAN ACADEMY PALLIKARANAI ENGLISH CLUB (vocabulary)</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#0b1220;color:#e6eef6;margin:0;padding:20px}
+    .container{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 320px;gap:18px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .logo{background:linear-gradient(135deg,#06b6d4,#7c3aed);padding:10px;border-radius:8px;font-weight:700}
+    .card{background:#081424;border-radius:10px;padding:14px;border:1px solid rgba(255,255,255,0.03)}
+    .flash{height:160px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#072032;font-size:26px;font-weight:700;cursor:pointer;text-align:center;padding:12px}
+    .controls{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    button{background:#0f1724;color:#06b6d4;border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:8px;cursor:pointer}
+    .muted{color:#94a3b8;font-size:13px}
+    ul.words{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    ul.words li{background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column}
+    .quiz-choices{display:grid;gap:8px;margin-top:8px}
+    .choice{background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;cursor:pointer}
+    .choice.correct{background:#10b981;color:white}
+    .choice.wrong{background:#ef4444;color:white}
+    aside .qr{display:block;margin:8px auto;background:white;padding:8px;border-radius:8px}
+    .note{font-size:13px;color:#cbd5e1;margin-top:8px}
+    @media(max-width:900px){ .container{grid-template-columns:1fr} }
+  </style>
+</head>
+
+<body>
+<header>
+  <div style="display:flex;gap:12px;align-items:center">
+    <div class="logo">SAN</div>
+    <div>
+      <div style="font-weight:800">
+        SAN ACADEMY ENGLISH CLUB
+        <span style="font-weight:600;font-size:13px;color:#94a3b8">(vocabulary)</span>
+      </div>
+      <div class="muted">Flashcards · Quiz · Word list</div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+<main>
+
+  <!-- FLASHCARDS -->
+  <div class="card">
+    <strong>Flashcards</strong>
+    <div id="flash" class="flash">Loading...</div>
+    <div class="controls">
+      <button id="prev">Prev</button>
+      <button id="next">Next</button>
+    </div>
+  </div>
+
+  <!-- QUICK QUIZ -->
+  <div class="card" style="margin-top:12px">
+    <strong>Quick Quiz</strong>
+    <div id="qText">Ready?</div>
+    <div id="choices" class="quiz-choices"></div>
+  </div>
+
+  <!-- WORD LIST -->
+  <div class="card" style="margin-top:12px">
+    <strong>Word list</strong>
+    <ul id="wordList" class="words"></ul>
+  </div>
+
+  <!-- IDIOM HUNT -->
+  <div class="card" style="margin-top:12px">
+    <strong>IDIOM HUNT</strong>
+    <div id="idiomSentence" style="font-weight:700;margin-top:6px"></div>
+    <div id="idiomChoices" class="quiz-choices"></div>
+    <div class="muted" id="idiomScore">Score: 0</div>
+    <button id="nextIdiom">Next</button>
+  </div>
+
+  <!-- GUESS THE WORD -->
+  <div class="card" style="margin-top:12px">
+    <strong>GUESS THE WORD</strong>
+    <div id="guessClues"></div>
+    <button id="showGuess">Show Answer</button>
+    <div id="guessAnswer" class="muted"></div>
+    <button id="nextGuess">Next</button>
+  </div>
+
+</main>
+
+<aside>
+
+  <!-- QR CODE (ADDED, NOTHING ELSE TOUCHED) -->
+  <div class="card" style="text-align:center">
+    <strong>Open on another device</strong>
+    <div class="muted">Scan this QR code</div>
+    <img id="shareQR" class="qr" width="220" height="220" alt="QR Code">
+  </div>
+
+</aside>
+</div>
+
+<script>
+/* FLASHCARDS */
+const WORDS=[
+{word:'abate',def:'to become less intense'},
+{word:'benevolent',def:'kind and generous'},
+{word:'candid',def:'truthful and straightforward'},
+{word:'elated',def:'very happy'},
+{word:'frugal',def:'avoiding waste'}
+];
+let idx=0,flipped=false;
+const flash=document.getElementById('flash');
+function showCard(){flash.textContent=flipped?WORDS[idx].def:WORDS[idx].word;}
+flash.onclick=()=>{flipped=!flipped;showCard();}
+prev.onclick=()=>{idx=(idx-1+WORDS.length)%WORDS.length;flipped=false;showCard();}
+next.onclick=()=>{idx=(idx+1)%WORDS.length;flipped=false;showCard();}
+showCard();
+
+/* WORD LIST */
+const wl=document.getElementById('wordList');
+WORDS.forEach(w=>{
+ const li=document.createElement('li');
+ li.innerHTML='<b>'+w.word+'</b><span class="muted">'+w.def+'</span>';
+ wl.appendChild(li);
+});
+
+/* IDIOM HUNT */
+const idioms=[
+{q:"Despite repeated warnings, he refused to change his reckless ways and faced the consequences.",
+o:["Play with fire","Break the ice","Bite the bullet","Hit the sack"],a:0},
+{q:"She realized she had misunderstood the situation after hearing the full story.",
+o:["See the light","Throw in the towel","Bark up the wrong tree","Once in a blue moon"],a:0},
+{q:"The manager subtly hinted at the employee’s mistake.",
+o:["Beat around the bush","Call it a day","Let the cat out of the bag","Keep one’s chin up"],a:0},
+{q:"He was so skilled at negotiation that he always seemed to gain the upper hand.",
+o:["Have the upper hand","Go the extra mile","On thin ice","In the same boat"],a:0},
+{q:"She willingly took responsibility for a project that everyone else avoided.",
+o:["Step up to the plate","Throw in the towel","Pull someone’s leg","Keep one’s fingers crossed"],a:0},
+{q:"After weeks of planning, the team executed the project perfectly.",
+o:["Hit the ground running","Cry over spilt milk","Play it by ear","Jump on the bandwagon"],a:0},
+{q:"His calm response impressed everyone.",
+o:["Keep one’s cool","Spill the beans","Face the music","Hit the sack"],a:0},
+{q:"She left her job to start her own business.",
+o:["Bite the bullet","Take the plunge","Beat around the bush","Keep one’s chin up"],a:1}
+];
+let ii=0,iscore=0;
+function loadIdiom(){
+ idiomSentence.textContent="Sentence: "+idioms[ii].q;
+ idiomChoices.innerHTML="";
+ idioms[ii].o.forEach((x,i)=>{
+  const d=document.createElement("div");
+  d.className="choice";
+  d.textContent=x;
+  d.onclick=()=>{
+    d.classList.add(i===idioms[ii].a?"correct":"wrong");
+    if(i===idioms[ii].a) iscore++;
+    idiomScore.textContent="Score: "+iscore;
+  };
+  idiomChoices.appendChild(d);
+ });
+}
+nextIdiom.onclick=()=>{ii=(ii+1)%idioms.length;loadIdiom();}
+loadIdiom();
+
+/* GUESS THE WORD */
+const guesses=[
+{c:["Fluent and persuasive","Begins with E"],a:"Eloquent"},
+{c:["Calm under pressure","Begins with P"],a:"Poised"},
+{c:["Brief but meaningful","Begins with C"],a:"Concise"},
+{c:["Understands others’ feelings","Begins with E"],a:"Empathetic"},
+{c:["Fresh and imaginative","Begins with I"],a:"Innovative"}
+];
+let gi=0;
+function loadGuess(){
+ guessClues.innerHTML=guesses[gi].c.map(x=>"• "+x).join("<br>");
+ guessAnswer.textContent="";
+}
+showGuess.onclick=()=>{guessAnswer.textContent="Answer: "+guesses[gi].a;}
+nextGuess.onclick=()=>{gi=(gi+1)%guesses.length;loadGuess();}
+loadGuess();
+
+/* QR CODE AUTO GENERATION (ADDED) */
+(function(){
+  const qr=document.getElementById("shareQR");
+  if(qr){
+    const url=window.location.href;
+    qr.src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data="+encodeURIComponent(url);
+  }
+})();
+</script>
+
+</body>
+</html>
